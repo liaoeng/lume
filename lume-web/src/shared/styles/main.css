@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="champagne"] {
+  --lume-accent: #b89356;
+  --lume-accent-strong: #967238;
+  --lume-accent-soft: rgba(184, 147, 86, 0.14);
+  --lume-accent-ring: rgba(184, 147, 86, 0.35);
+  --lume-accent-fg: #ffffff;
+  --lume-glow-1: rgba(214, 179, 120, 0.28);
+  --lume-glow-2: rgba(132, 196, 190, 0.18);
+  --lume-glow-3: rgba(182, 166, 224, 0.16);
+}
+
+[data-theme="graphite"] {
+  --lume-accent: #18181b;
+  --lume-accent-strong: #09090b;
+  --lume-accent-soft: rgba(24, 24, 27, 0.1);
+  --lume-accent-ring: rgba(24, 24, 27, 0.25);
+  --lume-accent-fg: #ffffff;
+  --lume-glow-1: rgba(161, 161, 170, 0.22);
+  --lume-glow-2: rgba(148, 163, 184, 0.16);
+  --lume-glow-3: rgba(203, 213, 225, 0.18);
+}
+
+[data-theme="teal"] {
+  --lume-accent: #0d9488;
+  --lume-accent-strong: #0f766e;
+  --lume-accent-soft: rgba(13, 148, 136, 0.14);
+  --lume-accent-ring: rgba(13, 148, 136, 0.35);
+  --lume-accent-fg: #ffffff;
+  --lume-glow-1: rgba(45, 212, 191, 0.24);
+  --lume-glow-2: rgba(125, 211, 252, 0.18);
+  --lume-glow-3: rgba(214, 179, 120, 0.14);
+}
+
+:root {
+  --lume-canvas: #faf8f5;
+  --lume-surface: rgba(255, 255, 255, 0.72);
+  --lume-surface-strong: rgba(255, 255, 255, 0.9);
+  --lume-surface-subtle: rgba(255, 255, 255, 0.48);
+  --lume-border: rgba(24, 24, 27, 0.08);
+  --lume-border-strong: rgba(24, 24, 27, 0.14);
+  --lume-text: #18181b;
+  --lume-text-muted: #64646f;
+  --lume-text-subtle: #91919e;
+  --lume-shadow-sm: 0 2px 10px -2px rgba(24, 24, 27, 0.05);
+  --lume-shadow-md: 0 12px 32px -12px rgba(24, 24, 27, 0.1);
+  --lume-shadow-lg: 0 24px 60px -20px rgba(24, 24, 27, 0.18);
+}
+
+.dark {
+  --lume-canvas: #0c0d10;
+  --lume-surface: rgba(22, 24, 29, 0.74);
+  --lume-surface-strong: rgba(26, 28, 34, 0.92);
+  --lume-surface-subtle: rgba(255, 255, 255, 0.04);
+  --lume-border: rgba(255, 255, 255, 0.09);
+  --lume-border-strong: rgba(255, 255, 255, 0.16);
+  --lume-text: #f4f4f6;
+  --lume-text-muted: #a1a1aa;
+  --lume-text-subtle: #71717a;
+  --lume-shadow-sm: 0 2px 12px -2px rgba(0, 0, 0, 0.35);
+  --lume-shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+  --lume-shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.72);
+  --lume-glow-1: rgba(184, 147, 86, 0.18);
+  --lume-glow-2: rgba(56, 189, 248, 0.09);
+  --lume-glow-3: rgba(139, 92, 246, 0.09);
+}
+
+.dark[data-theme="graphite"] {
+  --lume-accent: #e4e4e7;
+  --lume-accent-strong: #ffffff;
+  --lume-accent-soft: rgba(244, 244, 245, 0.14);
+  --lume-accent-ring: rgba(244, 244, 245, 0.28);
+  --lume-accent-fg: #18181b;
+}
+
+.dark[data-theme="teal"] {
+  --lume-accent: #14b8a6;
+  --lume-accent-strong: #2dd4bf;
+  --lume-accent-soft: rgba(20, 184, 166, 0.18);
+  --lume-glow-1: rgba(20, 184, 166, 0.18);
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  background-color: var(--lume-canvas);
+  color: var(--lume-text);
+  font-family:
+    "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system,
+    sans-serif;
+}
+
+@layer components {
+  .lume-canvas-bg {
+    background-color: var(--lume-canvas);
+    background-image:
+      radial-gradient(640px circle at 12% 8%, var(--lume-glow-1), transparent 65%),
+      radial-gradient(560px circle at 88% 12%, var(--lume-glow-2), transparent 60%),
+      radial-gradient(620px circle at 52% 96%, var(--lume-glow-3), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  .lume-glass {
+    background-color: var(--lume-surface);
+    border: 1px solid var(--lume-border);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--lume-shadow-sm);
+  }
+
+  .lume-glass-strong {
+    background-color: var(--lume-surface-strong);
+    border: 1px solid var(--lume-border);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--lume-shadow-md);
+  }
+
+  .lume-glass-pill {
+    background-color: var(--lume-surface);
+    border: 1px solid var(--lume-border);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--lume-shadow-sm);
+  }
+
+  .lume-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--lume-border-strong);
+    background-color: var(--lume-surface-subtle);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--lume-text);
+    outline: none;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .lume-input:focus {
+    border-color: var(--lume-accent);
+    box-shadow: 0 0 0 3px var(--lume-accent-soft);
+    background-color: var(--lume-surface-strong);
+  }
+
+  .lume-input::placeholder {
+    color: var(--lume-text-subtle);
+  }
+}

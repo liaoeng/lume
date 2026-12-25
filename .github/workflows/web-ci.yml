@@ -1,0 +1,32 @@
+name: Lume Web CI
+
+on:
+  push:
+    paths:
+      - "lume-web/**"
+      - ".github/workflows/web-ci.yml"
+  pull_request:
+    paths:
+      - "lume-web/**"
+      - ".github/workflows/web-ci.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lume-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: lume-web/pnpm-lock.yaml
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint, Typecheck, Test, Build
+        run: pnpm check

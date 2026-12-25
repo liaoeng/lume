@@ -1,0 +1,9 @@
+**/target/
+logs/
+data/
+.git/
+*.log
+.env
+.env.*
+**/application-local.yml
+**/application-prod-local.yml

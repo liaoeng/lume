@@ -1,0 +1,72 @@
+name: lume-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lume-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lume
+      POSTGRES_USER: lume
+      POSTGRES_PASSWORD: ${LUME_DB_PASSWORD:-lume_dev_password}
+      TZ: Asia/Shanghai
+    ports:
+      - "${LUME_DB_PORT:-5432}:5432"
+    volumes:
+      - lume_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lume -d lume"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: lume-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "${LUME_REDIS_PORT:-6379}:6379"
+    volumes:
+      - lume_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: lume-minio
+    profiles: ["storage"]
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${LUME_S3_ACCESS_KEY:-lumeadmin}
+      MINIO_ROOT_PASSWORD: ${LUME_S3_SECRET_KEY:-lumeadmin123}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - lume_minio_data:/data
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: lume-minio-init
+    profiles: ["storage"]
+    depends_on:
+      - minio
+    environment:
+      LUME_S3_ACCESS_KEY: ${LUME_S3_ACCESS_KEY:-lumeadmin}
+      LUME_S3_SECRET_KEY: ${LUME_S3_SECRET_KEY:-lumeadmin123}
+      LUME_S3_BUCKET: ${LUME_S3_BUCKET:-lume}
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 \"$$LUME_S3_ACCESS_KEY\" \"$$LUME_S3_SECRET_KEY\"; do sleep 1; done;
+      mc mb --ignore-existing \"local/$$LUME_S3_BUCKET\";
+      "
+
+volumes:
+  lume_pg_data:
+  lume_redis_data:
+  lume_minio_data:

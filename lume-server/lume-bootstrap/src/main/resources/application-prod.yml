@@ -1,0 +1,48 @@
+# Production profile (secret-free template: inject all credentials via environment variables).
+spring:
+  datasource:
+    url: jdbc:postgresql://${LUME_DB_HOST:localhost}:${LUME_DB_PORT:5432}/${LUME_DB_NAME:lume}
+    username: ${LUME_DB_USER:lume}
+    password: ${LUME_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: ${LUME_REDIS_HOST:localhost}
+      port: ${LUME_REDIS_PORT:6379}
+      password: ${LUME_REDIS_PASSWORD:}
+      timeout: 3s
+      connect-timeout: 3s
+
+springdoc:
+  api-docs:
+    enabled: false
+
+lume:
+  openapi:
+    scalar-enabled: false
+  security:
+    session-store: ${LUME_SESSION_STORE:redis}
+    captcha-enabled: true
+    init-admin-password: ${LUME_INIT_ADMIN_PASSWORD:}
+  realtime:
+    sse-broker: ${LUME_SSE_BROKER:redis}
+    redis-channel: ${LUME_SSE_REDIS_CHANNEL:lume:sse:events}
+  storage:
+    type: ${LUME_STORAGE_TYPE:s3}
+    signing-secret: ${LUME_STORAGE_SIGNING_SECRET:}
+    signed-url-expire-seconds: ${LUME_STORAGE_SIGNED_URL_EXPIRE_SECONDS:600}
+    s3:
+      endpoint: ${LUME_S3_ENDPOINT:}
+      presign-endpoint: ${LUME_S3_PRESIGN_ENDPOINT:}
+      region: ${LUME_S3_REGION:us-east-1}
+      bucket: ${LUME_S3_BUCKET:lume}
+      access-key: ${LUME_S3_ACCESS_KEY:}
+      secret-key: ${LUME_S3_SECRET_KEY:}
+      public-domain: ${LUME_S3_PUBLIC_DOMAIN:}
+  cors:
+    allowed-origins:
+      - ${LUME_CORS_ORIGIN}
+
+logging:
+  level:
+    io.lume: info

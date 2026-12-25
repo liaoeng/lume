@@ -1,0 +1,30 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+lume-server/**/application-local.yml
+lume-server/**/application-prod-local.yml
+
+# Backend (lume-server)
+lume-server/**/target/
+lume-server/logs/
+lume-server/data/
+lume-server/.flattened-pom.xml
+*.log
+
+# Frontend (lume-web)
+lume-web/node_modules/
+lume-web/dist/
+lume-web/coverage/
+lume-web/.vite/
+lume-web/*.tsbuildinfo
